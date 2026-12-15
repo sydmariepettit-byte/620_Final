@@ -593,14 +593,14 @@ with tab_overview:
         st.image(
             Path(__file__).parent / "assets" / "figure5_accelerometer_layout.png",
             caption="Accelerometer layout.",
-            use_container_width=True
+            width="stretch"
         )
 
     with layout_col2:
         st.image(
             Path(__file__).parent / "assets" / "figure7_thermocouple_layout.png",
             caption="Thermocouple layout.",
-            use_container_width=True
+            width="stretch"
         )
 
     st.divider()
@@ -663,7 +663,7 @@ with tab_temperature:
 
             st.plotly_chart(
                 fig,
-                use_container_width=True,
+                width="stretch",
                 key="thermocouple_history_chart"
             )
 
@@ -677,7 +677,7 @@ with tab_temperature:
 
             st.dataframe(
                 sensor_stats,
-                use_container_width=True
+                width="stretch"
             )
 
             selected_std_cols = []
@@ -704,7 +704,7 @@ with tab_temperature:
 
                 st.plotly_chart(
                     fig_std,
-                    use_container_width=True,
+                    width="stretch",
                     key="thermocouple_std_chart"
                 )
             else:
@@ -831,7 +831,7 @@ with tab_modes:
 
                 st.plotly_chart(
                     fig,
-                    use_container_width=True,
+                    width="stretch",
                     key="tracked_modal_frequency_chart"
                 )
 
@@ -931,7 +931,7 @@ with tab_history:
 
                     st.plotly_chart(
                         fig,
-                        use_container_width=True,
+                        width="stretch",
                         key="time_history_measurement_chart"
                     )
 
@@ -952,7 +952,7 @@ with tab_history:
 
                     st.dataframe(
                         stats,
-                        use_container_width=True
+                        width="stretch"
                     )
 
                 else:
@@ -1080,7 +1080,7 @@ with tab_environment:
 
             st.plotly_chart(
                 fig,
-                use_container_width=True,
+                width="stretch",
                 key="environment_scatter_chart"
             )
 
@@ -1131,7 +1131,7 @@ with tab_environment:
 
         st.plotly_chart(
             fig,
-            use_container_width=True,
+            width="stretch",
             key="environment_correlation_heatmap"
         )
 
@@ -1380,7 +1380,7 @@ with tab_psd:
                         )
                         st.plotly_chart(
                             fig_psd,
-                            use_container_width=True,
+                            width="stretch",
                             key="selected_record_psd_chart"
                         )
                     else:
@@ -1705,7 +1705,7 @@ with tab_weather:
                                     )
                                     st.plotly_chart(
                                         fig_prediction,
-                                        use_container_width=True,
+                                        width="stretch",
                                         key="weather_prediction_comparison",
                                     )
                             except ImportError:
@@ -1745,7 +1745,7 @@ with tab_data:
 
     st.dataframe(
         df.drop(columns=["_source_row"], errors="ignore").head(100),
-        use_container_width=True
+        width="stretch"
     )
 
     st.subheader("Missing Data")
@@ -1754,7 +1754,7 @@ with tab_data:
 
     st.dataframe(
         missing[missing > 0].rename("Missing Values"),
-        use_container_width=True
+        width="stretch"
     )
 
 
